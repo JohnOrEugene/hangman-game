@@ -42,6 +42,72 @@ def display_word(secret_word, guessed_letters):
 
     return " ".join(displayed_word)
 
+def display_hangman(remaining_attempts):
+    """
+    Возвращает ASCII-изображение виселицы
+    в зависимости от количества оставшихся попыток.
+
+    Args:
+        remaining_attempts (int): количество оставшихся попыток.
+
+    Returns:
+        str: текущее изображение виселицы.
+    """
+    stages = [
+        r"""  +---+
+  |   |
+  O   |
+ /|\  |
+ / \  |
+=========""",
+
+        r"""  +---+
+  |   |
+  O   |
+ /|\  |
+ /    |
+=========""",
+
+        r"""  +---+
+  |   |
+  O   |
+ /|\  |
+      |
+=========""",
+
+        r"""  +---+
+  |   |
+  O   |
+ /|   |
+      |
+=========""",
+
+        r"""  +---+
+  |   |
+  O   |
+  |   |
+      |
+=========""",
+
+        r"""  +---+
+  |   |
+  O   |
+      |
+      |
+=========""",
+
+        r"""  +---+
+  |   |
+      |
+      |
+      |
+========="""
+    ]
+
+    mistakes = MAX_ATTEMPTS - remaining_attempts
+
+    return stages[mistakes]
+
 def is_letter_in_word(secret_word, letter):
     """
     Проверяет наличие введённой буквы в загаданном слове.
@@ -131,6 +197,7 @@ def play_game():
     guessed_letters = set()
     remaining_attempts = MAX_ATTEMPTS
     print("Добро пожаловать в игру «Виселица»!")
+    print(display_hangman(remaining_attempts))
     print("Загаданное слово:", display_word(secret_word, guessed_letters))
     print(f"Количество попыток: {remaining_attempts}")
 
@@ -151,6 +218,7 @@ def play_game():
         else:
             print(f"Буквы «{letter}» нет в загаданном слове.")
 
+        print(display_hangman(remaining_attempts))
         print("Загаданное слово:", display_word(secret_word, guessed_letters))
         print(f"Осталось попыток: {remaining_attempts}")
 
