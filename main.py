@@ -248,7 +248,7 @@ def ask_play_again():
 
         if answer == "д" or answer == "да" or answer == "yes":
             return True
-        if answer == "н" or answer == "нет" or answer == "не" or "no":
+        if answer == "н" or answer == "нет" or answer == "no":
             return False
         print("Некорректный ответ. Введите «д» (да) или «н» (нет).")
 
