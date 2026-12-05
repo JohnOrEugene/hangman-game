@@ -235,5 +235,33 @@ def play_game():
         print(f"\nПопытки закончились. Вы проиграли!")
         print(f"Загаданное слово было: {secret_word}")
 
+def ask_play_again():
+    """
+    Спрашивает игрока, хочет ли он сыграть ещё раз.
+
+    Returns:
+        bool: True, если игрок хочет продолжить игру,
+              False, если игрок хочет завершить игру.
+    """
+    while True:
+        answer = input("\nХотите сыграть ещё раз? (д/н): ").strip().lower()
+
+        if answer == "д" or answer == "да" or answer == "yes":
+            return True
+        if answer == "н" or answer == "нет" or answer == "не" or "no":
+            return False
+        print("Некорректный ответ. Введите «д» (да) или «н» (нет).")
+
+def main():
+    """
+    Запускает игру и позволяет игроку сыграть несколько партий.
+    """
+    while True:
+        play_game()
+
+        if not ask_play_again():
+            print("\nСпасибо за игру!")
+            break
+
 if __name__ == "__main__":
-    play_game()
+    main()
